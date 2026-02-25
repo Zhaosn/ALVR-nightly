@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
       - uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -116,7 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -154,7 +154,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -176,9 +176,8 @@ jobs:
           # Create libvpl license directory if it doesn't exist
           if (!(Test-Path "deps/windows/libvpl/alvr_build/share/vpl/licensing")) {
             New-Item -ItemType Directory -Path "deps/windows/libvpl/alvr_build/share/vpl/licensing" -Force
-            # Create a dummy license file
-            New-Item -ItemType File -Path "deps/windows/libvpl/alvr_build/share/vpl/licensing/license.txt" -Force
-            Set-Content -Path "deps/windows/libvpl/alvr_build/share/vpl/licensing/license.txt" -Value "LibVPL License"
+            # Download actual LICENSE from GitHub
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/intel/libvpl/main/LICENSE" -OutFile "deps/windows/libvpl/alvr_build/share/vpl/licensing/license.txt"
           }
           cargo xtask package-launcher --ci
 
@@ -198,7 +197,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -234,7 +233,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -272,7 +271,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
@@ -305,7 +304,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
 
@@ -339,7 +338,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: "alvr-org/ALVR"
+          repository: "Zhaosn/ALVR"
           ref: ${{ needs.prepare_release.outputs.release_ref }}
           submodules: true
       - uses: actions-rs/toolchain@v1
