@@ -73,9 +73,7 @@ jobs:
         id: build
         env:
           RUST_BACKTRACE: 1
-          CARGO_ABOUT_OUTPUT_FILE: "licenses.json"
         run: |
-          cargo install cargo-about@0.8.4
           cargo xtask bump --nightly
           cargo xtask package-streamer --gpl --ci
           $file = Get-ChildItem -Name .\build\*.exe | Select-Object -f 1
@@ -169,9 +167,7 @@ jobs:
       - name: Build and package ALVR
         env:
           RUST_BACKTRACE: 1
-          CARGO_ABOUT_OUTPUT_FILE: "licenses.json"
         run: |
-          cargo install cargo-about@0.8.4
           cargo xtask bump --nightly
           # Create libvpl license directory if it doesn't exist
           if (!(Test-Path "deps/windows/libvpl/alvr_build/share/vpl/licensing")) {
